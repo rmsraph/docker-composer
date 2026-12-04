@@ -1,5 +1,9 @@
 # Docker Images
 
+> This repository is based on [composer/docker](https://github.com/composer/docker),
+> licensed under the MIT License. Original copyright belongs to the Composer project.
+> See [LICENSE](./LICENSE) for the full license text.
+
 Source behind the following images:
 
 - DockerHub https://hub.docker.com/_/composer (official)

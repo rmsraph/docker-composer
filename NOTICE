@@ -1,0 +1,7 @@
+This project is based on composer/docker (https://github.com/composer/docker),
+licensed under the MIT License.
+
+Original copyright: Copyright (c) Composer
+
+The MIT License text is preserved in the LICENSE file. History and authorship
+of the original code are retained in the git history (see `git log`).
