@@ -14,10 +14,8 @@ on:
       - 2.2/**
 
 env:
-  AWS_REGION: us-east-1
-  DOCKERHUB_SLUG: composer/composer
-  ECR_SLUG: public.ecr.aws/u0u1j5s3/composer
-  GHCR_SLUG: ghcr.io/composer/docker
+  DOCKERHUB_SLUG: rmsraph/composer
+  GHCR_SLUG: ghcr.io/rmsraph/docker-composer
   DIRECTORY: '2.2'
 
 permissions:
@@ -62,7 +60,6 @@ jobs:
         with:
           images: |
             ${{ env.DOCKERHUB_SLUG }}
-            ${{ env.ECR_SLUG }}
             ${{ env.GHCR_SLUG }}
           flavor: |
             latest=false
@@ -80,7 +77,6 @@ jobs:
         with:
           images: |
             ${{ env.DOCKERHUB_SLUG }}
-            ${{ env.ECR_SLUG }}
             ${{ env.GHCR_SLUG }}
           flavor: |
             latest=false
@@ -144,13 +140,6 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
 
-      - name: Login to Amazon Public ECR
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: public.ecr.aws
-          username: ${{ secrets.AWS_ECR_ACCESS_KEY }}
-          password: ${{ secrets.AWS_ECR_SECRET_KEY }}
 
       - name: Login to Github Container Registry
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -169,7 +158,7 @@ jobs:
           annotations: ${{ needs.prepare.outputs.full-annotations }}
           labels: ${{ needs.prepare.outputs.full-labels }}
           platforms: ${{ matrix.platform }}
-          outputs: type=image,"name=${{ env.DOCKERHUB_SLUG }},${{ env.ECR_SLUG }},${{ env.GHCR_SLUG }}",push-by-digest=true,name-canonical=true,push=${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+          outputs: type=image,"name=${{ env.DOCKERHUB_SLUG }},${{ env.GHCR_SLUG }}",push-by-digest=true,name-canonical=true,push=${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
 
       - name: Build binary-only image
         id: build-bin
@@ -180,7 +169,7 @@ jobs:
           annotations: ${{ needs.prepare.outputs.bin-annotations }}
           labels: ${{ needs.prepare.outputs.bin-labels }}
           platforms: ${{ matrix.platform }}
-          outputs: type=image,"name=${{ env.DOCKERHUB_SLUG }},${{ env.ECR_SLUG }},${{ env.GHCR_SLUG }}",push-by-digest=true,name-canonical=true,push=${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+          outputs: type=image,"name=${{ env.DOCKERHUB_SLUG }},${{ env.GHCR_SLUG }}",push-by-digest=true,name-canonical=true,push=${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
 
       - name: Export digests
         env:
@@ -234,12 +223,6 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
 
-      - name: Login to Amazon Public ECR
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: public.ecr.aws
-          username: ${{ secrets.AWS_ECR_ACCESS_KEY }}
-          password: ${{ secrets.AWS_ECR_SECRET_KEY }}
 
       - name: Login to Github Container Registry
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -255,7 +238,6 @@ jobs:
           digests-directory: /tmp/digests/full
           images: |
             ${{ env.DOCKERHUB_SLUG }}
-            ${{ env.ECR_SLUG }}
             ${{ env.GHCR_SLUG }}
 
       - name: Create manifest list for binary-only image and push
@@ -265,5 +247,4 @@ jobs:
           digests-directory: /tmp/digests/bin
           images: |
             ${{ env.DOCKERHUB_SLUG }}
-            ${{ env.ECR_SLUG }}
             ${{ env.GHCR_SLUG }}
