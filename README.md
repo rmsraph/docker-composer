@@ -1,8 +1,16 @@
-# Docker Images
+# Composer on Chainguard PHP
 
-> This repository is based on [composer/docker](https://github.com/composer/docker),
-> licensed under the MIT License. Original copyright belongs to the Composer project.
-> See [LICENSE](./LICENSE) for the full license text.
+[![Build Latest](https://github.com/rmsraph/docker-composer/actions/workflows/latest.yaml/badge.svg)](https://github.com/rmsraph/docker-composer/actions/workflows/latest.yaml)
+[![Build 2.2](https://github.com/rmsraph/docker-composer/actions/workflows/2.2.yaml/badge.svg)](https://github.com/rmsraph/docker-composer/actions/workflows/2.2.yaml)
+[![Docker Pulls](https://img.shields.io/docker/pulls/rmsraph/composer)](https://hub.docker.com/r/rmsraph/composer)
+[![Docker Version](https://img.shields.io/docker/v/rmsraph/composer?sort=semver)](https://hub.docker.com/r/rmsraph/composer/tags)
+[![Architectures](https://img.shields.io/badge/arch-amd64%20%7C%20arm64-blue)](https://hub.docker.com/r/rmsraph/composer)
+
+This repository builds Docker images with Composer on Chainguard PHP.
+It is based on [composer/docker](https://github.com/composer/docker), licensed under the MIT License.
+Original copyright belongs to the Composer project. See [LICENSE](./LICENSE).
+
+> Based on composer/docker (MIT). Not the Docker Official Image.
 
 Source behind the following images:
 
