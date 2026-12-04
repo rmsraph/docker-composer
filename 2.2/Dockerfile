@@ -41,7 +41,7 @@ RUN set -eux ; \
   rm -f /tmp/installer.php ; \
   find /tmp -type d -exec chmod -v 1777 {} +
 
-RUN mkdir -p /app /runtime-deps /runtime-deps/bin && chown php:php /app && ln -s /usr/bin/bash /runtime-deps/bin/sh && ln -s /usr/bin/bash /runtime-deps/bin/bash
+RUN mkdir -p /app /runtime-deps /runtime-deps/usr/bin && chown php:php /app && ln -s bash /runtime-deps/usr/bin/sh
 
 # collect runtime deps
 RUN lddtree --copy-to-tree /runtime-deps --skip-non-elfs /usr/lib/php/modules/*.so && \
